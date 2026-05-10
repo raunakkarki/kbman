@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kulayan Battery — Complete Manufacturing Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #252a32;
+    --border2: #2e3540;
+    --accent: #e8a020;
+    --accent2: #f0c060;
+    --accent3: #c0780a;
+    --text: #d8dde8;
+    --text2: #8a95a8;
+    --text3: #555f70;
+    --green: #3ecf8e;
+    --red: #e05252;
+    --blue: #4a9eff;
+    --purple: #9b6dff;
+    --header-h: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--header-h);
+    background: rgba(10,12,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .logo span { color: var(--text2); font-size: 13px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; margin-left: 12px; }
+  .badge {
+    background: var(--accent3);
+    color: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    margin-top: var(--header-h);
+    min-height: calc(100vh - var(--header-h));
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    padding: 24px 0;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .sidebar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text3);
+    padding: 0 20px 8px;
+    text-transform: uppercase;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { border-left-color: var(--accent); background: rgba(232,160,32,0.07); color: var(--accent); }
+  .nav-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 20px;
+  }
+  .nav-item.active .nav-num { color: var(--accent3); }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 48px 80px;
+    max-width: 960px;
+  }
+
+  /* ── PHASE PANELS ── */
+  .phase {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .phase.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--border2);
+    min-width: 60px;
+  }
+  .phase-meta {}
+  .phase-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    margin-bottom: 6px;
+  }
+  .phase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 2px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .phase-subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  /* ── STEP CARDS ── */
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    cursor: pointer;
+    background: var(--surface);
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .step-header:hover { background: var(--surface2); }
+  .step-num-badge {
+    background: var(--accent);
+    color: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+  }
+  .step-name {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    flex: 1;
+  }
+  .step-arrow {
+    color: var(--text3);
+    transition: transform 0.2s;
+    font-size: 12px;
+  }
+  .step-card.open .step-arrow { transform: rotate(180deg); }
+  .step-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .step-card.open .step-body { display: block; }
+
+  /* ── GRID 2COL ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 12px 0; }
+  @media (max-width: 700px) { .grid3 { grid-template-columns: 1fr; } }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-radius: 3px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    border-left: 3px solid;
+    font-size: 13.5px;
+  }
+  .info-box.tip { background: rgba(62,207,142,0.07); border-color: var(--green); }
+  .info-box.warn { background: rgba(224,82,82,0.07); border-color: var(--red); }
+  .info-box.note { background: rgba(74,158,255,0.07); border-color: var(--blue); }
+  .info-box.formula { background: rgba(155,109,255,0.07); border-color: var(--purple); }
+  .info-box-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .info-box.tip .info-box-label { color: var(--green); }
+  .info-box.warn .info-box-label { color: var(--red); }
+  .info-box.note .info-box-label { color: var(--blue); }
+  .info-box.formula .info-box-label { color: var(--purple); }
+
+  /* ── PARAM TABLE ── */
+  .param-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .param-table th {
+    text-align: left;
+    padding: 8px 14px;
+    background: var(--surface2);
+    color: var(--text2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .param-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .param-table tr:last-child td { border-bottom: none; }
+  .param-table td:first-child { color: var(--text2); font-size: 12px; }
+  .val { color: var(--accent2); font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+  /* ── TAG CHIPS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+  .tag.machine { background: rgba(74,158,255,0.1); color: var(--blue); border: 1px solid rgba(74,158,255,0.2); }
+  .tag.defect { background: rgba(224,82,82,0.1); color: var(--red); border: 1px solid rgba(224,82,82,0.2); }
+  .tag.optimize { background: rgba(62,207,142,0.1); color: var(--green); border: 1px solid rgba(62,207,142,0.2); }
+  .tag.material { background: rgba(155,109,255,0.1); color: var(--purple); border: 1px solid rgba(155,109,255,0.2); }
+
+  /* ── SECTION HEADINGS ── */
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin: 24px 0 10px;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 16px 0 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  p { color: var(--text); margin-bottom: 10px; font-size: 14px; line-height: 1.7; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; font-size: 14px; color: var(--text); }
+  strong { color: var(--accent2); font-weight: 600; }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    padding: 10px 16px;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border2);
+  }
+  .compare-table th:nth-child(1) { text-align: left; color: var(--text3); }
+  .compare-table th:nth-child(2) { color: var(--accent); background: rgba(232,160,32,0.05); }
+  .compare-table th:nth-child(3) { color: var(--blue); background: rgba(74,158,255,0.05); }
+  .compare-table td {
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table td:nth-child(1) { color: var(--text2); font-size: 12px; font-family: 'IBM Plex Mono', monospace; }
+  .compare-table td:nth-child(2) { background: rgba(232,160,32,0.03); }
+  .compare-table td:nth-child(3) { background: rgba(74,158,255,0.03); }
+
+  /* ── DIAGRAM AREA ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 24px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .flow-box {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .flow-box.highlight { border-color: var(--accent); color: var(--accent); background: rgba(232,160,32,0.07); }
+  .flow-arrow { color: var(--text3); font-size: 16px; }
+
+  /* ── STAT CARDS ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 36px;
+    bottom: -20px;
+    width: 2px;
+    background: var(--border);
+  }
+  .roadmap-item:last-child::before { display: none; }
+  .roadmap-dot {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    z-index: 1;
+  }
+  .roadmap-dot.done { background: var(--green); }
+  .roadmap-dot.upcoming { background: var(--surface2); color: var(--text3); border: 2px solid var(--border2); }
+  .roadmap-content {}
+  .roadmap-title { font-weight: 600; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+  .roadmap-desc { font-size: 13px; color: var(--text2); }
+
+  /* ── SCROLLBAR ── */
+  main::-webkit-scrollbar { width: 6px; }
+  main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── BATTERY SVG DIAGRAM ── */
+  .battery-svg { display: block; margin: 0 auto; }
+
+  /* ── FOOTER NAV ── */
+  .phase-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn:disabled:hover { background: var(--surface); color: var(--text); border-color: var(--border2); }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div class="logo">KULAYAN<span>BATTERY SYSTEMS</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);">Manufacturing Intelligence Guide</span>
+    <div class="badge">INTERNAL USE</div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Learning Phases</div>
+    <div class="nav-item active" onclick="showPhase(0)">
+      <span class="nav-num">P1</span> Fundamentals
+    </div>
+    <div class="nav-item" onclick="showPhase(1)">
+      <span class="nav-num">P2</span> Raw Materials
+    </div>
+    <div class="nav-item" onclick="showPhase(2)">
+      <span class="nav-num">P3</span> Manufacturing Process
+    </div>
+    <div class="nav-item" onclick="showPhase(3)">
+      <span class="nav-num">P4</span> Machinery & Plant
+    </div>
+    <div class="nav-item" onclick="showPhase(4)">
+      <span class="nav-num">P5</span> Quality Control
+    </div>
+    <div class="nav-item" onclick="showPhase(5)">
+      <span class="nav-num">P6</span> Cost & Efficiency
+    </div>
+    <div class="nav-item" onclick="showPhase(6)">
+      <span class="nav-num">P7</span> Transition to Li-Ion
+    </div>
+    <div class="nav-item" onclick="showPhase(7)">
+      <span class="nav-num">P8</span> Real-World Insights
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 1: FUNDAMENTALS -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase active" id="phase-0">
+      <div class="phase-header">
+        <div class="phase-num">01</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE ONE // CORE UNDERSTANDING</div>
+          <div class="phase-title">Lead-Acid Tubular Battery Fundamentals</div>
+          <div class="phase-subtitle">Build your electrochemical intuition before touching the factory floor</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What Is a Lead-Acid Tubular Battery?</div>
+        <p>A <strong>lead-acid tubular battery</strong> (also called a "tubular plate battery" or OPzS/OPzV type) is a specific, high-performance variant of the lead-acid family. Unlike flat-plate batteries, its positive plate is built around vertical <strong>gauntlet tubes</strong> (called spines or tubes) filled with active lead oxide paste.</p>
+        <p><strong>Analogy:</strong> Imagine a bundle of drinking straws. Each straw has an iron rod through its center. You then fill the space between the rod and straw with a chemical paste. That's essentially what a tubular positive plate is — a series of tubes (the gauntlets) with lead alloy spines running through them, packed with lead oxide paste.</p>
+        <div class="info-box note">
+          <div class="info-box-label">Why Tubular?</div>
+          The tubular design holds active material more securely than flat plates. Active material shedding — the #1 failure mode in flat batteries — is drastically reduced. This gives tubular batteries <strong>3–5× longer cycle life</strong> than standard flat-plate batteries.
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-val">1200+</div>
+            <div class="stat-label">TYPICAL CYCLE LIFE</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">1.28</div>
+            <div class="stat-label">ELECTROLYTE DENSITY (g/cc)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">2.0V</div>
+            <div class="stat-label">PER CELL NOMINAL</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">How It Works — Electrochemistry</div>
+        <p><strong>Think of it like a reversible chemical reaction stored in a box.</strong> When discharging (delivering power), a chemical reaction converts chemical energy to electricity. During charging, electricity reverses the reaction and restores chemical energy.</p>
+
+        <div class="info-box formula">
+          <div class="info-box-label">Core Electrochemical Reactions</div>
+          <strong>DISCHARGE (→ power delivered):</strong><br>
+          Positive plate: PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O<br>
+          Negative plate: Pb + SO₄²⁻ → PbSO₄ + 2e⁻<br><br>
+          <strong>CHARGE (← power absorbed):</strong><br>
+          Reverse of above — PbSO₄ is converted back to PbO₂ (positive) and Pb (negative)
+        </div>
+
+        <p><strong>Plain English version:</strong> Both plates turn to lead sulfate (PbSO₄) when the battery discharges. The sulfate comes from the sulfuric acid electrolyte. Charging reverses this — PbO₂ reforms on the positive plate, sponge lead reforms on the negative plate, and the acid concentration rises again. This is why you can measure charge level by measuring electrolyte density (specific gravity).</p>
+
+        <div class="info-box tip">
+          <div class="info-box-label">Factory-Level Insight</div>
+          Deep discharge → heavy sulfation → permanent capacity loss. Always design your charging/formation protocols to prevent excessive sulfation during the battery's early life cycles. This starts on your factory floor, not in the customer's hands.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Components — Deep Dive</div>
+
+        <div class="diagram">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:2px;margin-bottom:16px;">TUBULAR BATTERY CELL — CROSS SECTION</div>
+          <svg class="battery-svg" width="520" height="260" viewBox="0 0 520 260">
+            <!-- Container -->
+            <rect x="60" y="20" width="400" height="220" rx="4" fill="none" stroke="#2e3540" stroke-width="2"/>
+            <!-- Electrolyte fill -->
+            <rect x="61" y="100" width="398" height="139" fill="rgba(74,158,255,0.06)"/>
+            <text x="260" y="210" text-anchor="middle" fill="#4a9eff" font-size="10" font-family="monospace">ELECTROLYTE  H₂SO₄  (1.240–1.280 g/cc)</text>
+
+            <!-- Positive tubular plates (3) -->
+            <rect x="100" y="30" width="18" height="160" rx="2" fill="rgba(232,160,32,0.3)" stroke="#e8a020" stroke-width="1.5"/>
+            <rect x="130" y="30" width="18" height="160" rx="2" fill="rgba(232,160,32,0.3)" stroke="#e8a020" stroke-width="1.5"/>
+            <rect x="160" y="30" width="18" height="160" rx="2" fill="rgba(232,160,32,0.3)" stroke="#e8a020" stroke-width="1.5"/>
+            <!-- spine lines -->
+            <line x1="109" y1="30" x2="109" y2="190" stroke="#e8a020" stroke-width="2"/>
+            <line x1="139" y1="30" x2="139" y2="190" stroke="#e8a020" stroke-width="2"/>
+            <line x1="169" y1="30" x2="169" y2="190" stroke="#e8a020" stroke-width="2"/>
+            <!-- top bar -->
+            <rect x="90" y="22" width="100" height="12" rx="2" fill="#e8a020"/>
+            <text x="140" y="14" text-anchor="middle" fill="#e8a020" font-size="10" font-family="monospace" font-weight="bold">+ TUBULAR PLATE</text>
+            <text x="140" y="4" text-anchor="middle" fill="#c0780a" font-size="9" font-family="monospace">(PbO₂ ACTIVE)</text>
+
+            <!-- Separator -->
+            <rect x="200" y="30" width="8" height="160" rx="1" fill="rgba(155,109,255,0.3)" stroke="#9b6dff" stroke-width="1"/>
+            <text x="204" y="210" text-anchor="middle" fill="#9b6dff" font-size="9" font-family="monospace" transform="rotate(-90,204,210)">SEPARATOR</text>
+
+            <!-- Negative plates (3) -->
+            <rect x="220" y="30" width="14" height="160" rx="2" fill="rgba(62,207,142,0.2)" stroke="#3ecf8e" stroke-width="1.5"/>
+            <rect x="250" y="30" width="14" height="160" rx="2" fill="rgba(62,207,142,0.2)" stroke="#3ecf8e" stroke-width="1.5"/>
+            <rect x="280" y="30" width="14" height="160" rx="2" fill="rgba(62,207,142,0.2)" stroke="#3ecf8e" stroke-width="1.5"/>
+            <!-- top bar -->
+            <rect x="210" y="22" width="96" height="12" rx="2" fill="#3ecf8e"/>
+            <text x="258" y="14" text-anchor="middle" fill="#3ecf8e" font-size="10" font-family="monospace" font-weight="bold">− NEGATIVE PLATE</text>
+            <text x="258" y="4" text-anchor="middle" fill="#3ecf8e" font-size="9" font-family="monospace">(Pb SPONGE)</text>
+
+            <!-- Second separator -->
+            <rect x="310" y="30" width="8" height="160" rx="1" fill="rgba(155,109,255,0.3)" stroke="#9b6dff" stroke-width="1"/>
+
+            <!-- Second positive plate group -->
+            <rect x="330" y="30" width="18" height="160" rx="2" fill="rgba(232,160,32,0.3)" stroke="#e8a020" stroke-width="1.5"/>
+            <rect x="360" y="30" width="18" height="160" rx="2" fill="rgba(232,160,32,0.3)" stroke="#e8a020" stroke-width="1.5"/>
+            <line x1="339" y1="30" x2="339" y2="190" stroke="#e8a020" stroke-width="2"/>
+            <line x1="369" y1="30" x2="369" y2="190" stroke="#e8a020" stroke-width="2"/>
+            <rect x="320" y="22" width="68" height="12" rx="2" fill="#e8a020"/>
+
+            <!-- Labels -->
+            <text x="450" y="90" fill="#8a95a8" font-size="10" font-family="monospace">CONTAINER</text>
+            <text x="450" y="104" fill="#555f70" font-size="9" font-family="monospace">(PP/ABS)</text>
+          </svg>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <h3>🔶 Positive Plate (Tubular)</h3>
+            <ul>
+              <li><strong>Spine:</strong> Cast lead-calcium or lead-antimony alloy rod</li>
+              <li><strong>Gauntlet tube:</strong> Woven polyester/fiberglass sleeve that holds active material in place</li>
+              <li><strong>Active material:</strong> Lead dioxide (PbO₂) after formation — this is the energy-storing substance</li>
+              <li><strong>Advantage:</strong> Active material cannot shed — tube holds it mechanically</li>
+            </ul>
+          </div>
+          <div>
+            <h3>🔷 Negative Plate</h3>
+            <ul>
+              <li><strong>Grid:</strong> Lead-calcium or lead-antimony alloy cast grid</li>
+              <li><strong>Active material:</strong> Sponge lead (Pb) — highly porous for surface area</li>
+              <li><strong>Expanders:</strong> Barium sulfate + lignin + carbon black added to paste to prevent hardening</li>
+              <li><strong>Format:</strong> Flat pasted plate (same as in flat plate batteries)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>🧪 Electrolyte</h3>
+            <ul>
+              <li><strong>Composition:</strong> Dilute sulfuric acid (H₂SO₄) + deionized water</li>
+              <li><strong>Fully charged density:</strong> 1.265–1.285 g/cc</li>
+              <li><strong>Discharged density:</strong> ~1.150–1.180 g/cc</li>
+              <li><strong>Purity critical:</strong> Cl⁻ &lt; 5ppm, Fe &lt; 5ppm, Mn &lt; 1ppm</li>
+            </ul>
+          </div>
+          <div>
+            <h3>🔲 Separator</h3>
+            <ul>
+              <li><strong>Material:</strong> Micro-porous polyethylene (PE) or AGM glass mat</li>
+              <li><strong>Function:</strong> Prevents short circuit between plates while allowing ion flow</li>
+              <li><strong>Critical property:</strong> Low electrical resistance, high porosity, chemical resistance</li>
+              <li><strong>Thickness:</strong> Typically 1.0–2.5 mm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" disabled>← PREVIOUS</button>
+        <button class="nav-btn" onclick="showPhase(1)">NEXT: RAW MATERIALS →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 2: RAW MATERIALS -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-1">
+      <div class="phase-header">
+        <div class="phase-num">02</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE TWO // INPUT QUALITY</div>
+          <div class="phase-title">Raw Materials & Specifications</div>
+          <div class="phase-subtitle">Know what goes in — control what comes out</div>
+        </div>
+      </div>
+
+      <div class="info-box note">
+        <div class="info-box-label">Industry Rule</div>
+        80% of battery failures originate in raw material quality issues. Your QC must start at the receiving dock, not the testing lab.
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lead & Lead Alloys</div>
+        <table class="param-table">
+          <tr><th>MATERIAL</th><th>SPECIFICATION</th><th>COMMON ISSUE</th></tr>
+          <tr><td>Pure Lead (for oxide)</td><td>Purity &gt; 99.97% (ASTM B29)</td><td>High iron/copper content → accelerated corrosion of grids</td></tr>
+          <tr><td>Lead-Calcium (positive spine)</td><td>Ca: 0.06–0.10%, Sn: 0.5–1.5%</td><td>Too much Ca → brittle spines, cracking during tube insertion</td></tr>
+          <tr><td>Lead-Antimony (heavy-duty)</td><td>Sb: 1.5–4.0%, As: 0.1–0.15%</td><td>High Sb → water loss, more gassing, but better cycling</td></tr>
+          <tr><td>Lead-Calcium (negative grid)</td><td>Ca: 0.06–0.09%</td><td>Wrong alloy → poor paste adhesion, shedding</td></tr>
+        </table>
+        <div class="info-box warn">
+          <div class="info-box-label">Critical Watch Point</div>
+          Antimony and calcium are mutually poisonous in a cell. Never mix Sb-positive plates with Ca-negative plates without proper testing — antimony migration from positive causes accelerated water loss on negative.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lead Oxide (Leady Oxide)</div>
+        <p>Lead oxide is the primary active material precursor. It's produced by oxidizing lead in your own oxide mill or purchased from a supplier.</p>
+        <table class="param-table">
+          <tr><th>PARAMETER</th><th>TARGET VALUE</th><th>EFFECT IF OUT OF SPEC</th></tr>
+          <tr><td>Free Lead Content</td><td class="val">25–30%</td><td>Too high → poor paste formation. Too low → low density paste, weak plates</td></tr>
+          <tr><td>Oxide Type</td><td class="val">70–75% PbO (litharge/tetragonal)</td><td>Wrong crystal structure → poor paste reactivity</td></tr>
+          <tr><td>Apparent Density</td><td class="val">1.3–1.5 g/cc</td><td>Affects paste density and plate weight consistency</td></tr>
+          <tr><td>Moisture</td><td class="val">&lt; 0.1%</td><td>Clumping, inconsistent paste batches</td></tr>
+          <tr><td>Surface Area (BET)</td><td class="val">~0.5–1.5 m²/g</td><td>Determines reactivity during paste mixing</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Sulfuric Acid & Water</div>
+        <div class="grid2">
+          <div>
+            <h3>Sulfuric Acid (H₂SO₄)</h3>
+            <ul>
+              <li>Purity: Battery grade, &gt; 98% concentration</li>
+              <li>Chloride (Cl⁻): &lt; 5 ppm (causes grid corrosion)</li>
+              <li>Iron (Fe): &lt; 5 ppm (self-discharge catalyst)</li>
+              <li>Arsenic: &lt; 0.5 ppm</li>
+              <li>Manganese: &lt; 1 ppm (severe capacity loss)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Deionized Water</h3>
+            <ul>
+              <li>Resistivity: &gt; 1 MΩ·cm (DI water)</li>
+              <li>Chloride: &lt; 2 ppm</li>
+              <li>Total dissolved solids: &lt; 5 ppm</li>
+              <li><strong>Never use tap water</strong> — dissolved minerals destroy battery life</li>
+              <li>On-site DI plant is recommended</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Paste Additives & Other Materials</div>
+        <table class="param-table">
+          <tr><th>MATERIAL</th><th>ROLE</th><th>TYPICAL QUANTITY</th></tr>
+          <tr><td>Red Lead (Pb₃O₄)</td><td>Positive paste — improves initial capacity & reduces formation time</td><td class="val">0–25% of positive paste</td></tr>
+          <tr><td>Barium Sulfate (BaSO₄)</td><td>Negative expander — prevents irreversible hardening</td><td class="val">0.3–0.8% of negative paste</td></tr>
+          <tr><td>Lignin / Vanisperse</td><td>Negative expander — maintains porosity, extends life</td><td class="val">0.1–0.3%</td></tr>
+          <tr><td>Carbon Black</td><td>Negative — conductivity, porosity. Can extend to HEV applications</td><td class="val">0.1–0.2%</td></tr>
+          <tr><td>Short-cut Fibers</td><td>Positive paste binder — reduces cracking during curing</td><td class="val">0.05–0.15%</td></tr>
+          <tr><td>Polyester Gauntlet Tubes</td><td>Tubular plate sleeves — retains positive active material</td><td>Depends on plate design</td></tr>
+          <tr><td>PE Separators</td><td>Microporous, chemically stable, low resistance</td><td>Per plate pair</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Container, Lid & Terminal Materials</div>
+        <div class="grid2">
+          <div>
+            <ul>
+              <li><strong>Container:</strong> Polypropylene (PP) — chemical resistant, impact-resistant, heat-sealable</li>
+              <li><strong>Lid:</strong> Co-PP or ABS — must seal gas-tight but have venting valve</li>
+              <li><strong>Intercell connectors:</strong> Cast lead-antimony or lead-calcium</li>
+              <li><strong>Terminal posts:</strong> Lead alloy with brass insert for cable connection</li>
+            </ul>
+          </div>
+          <div>
+            <div class="info-box tip">
+              <div class="info-box-label">Material Sourcing Tip</div>
+              Qualify at minimum 2 suppliers for each critical material (lead, oxide, separator). Single-source dependency is the most common supply chain failure in battery plants.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(0)">← FUNDAMENTALS</button>
+        <button class="nav-btn" onclick="showPhase(2)">NEXT: MANUFACTURING →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 3: MANUFACTURING PROCESS -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-2">
+      <div class="phase-header">
+        <div class="phase-num">03</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE THREE // PRODUCTION SEQUENCE</div>
+          <div class="phase-title">Complete Manufacturing Process</div>
+          <div class="phase-subtitle">Step-by-step from raw lead to finished battery — click each step to expand</div>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:12px;">MANUFACTURING FLOW</div>
+        <div class="flow-row">
+          <div class="flow-box highlight">01 GRID CASTING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">02 OXIDE PREP</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">03 PASTE MIXING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">04 PASTING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">05 CURING</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box">06 TUBE FILLING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">07 FORMATION</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">08 ASSEMBLY</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">09 ACID FILLING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">10 CHARGING</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">11 TESTING</div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-card" id="s1">
+        <div class="step-header" onclick="toggleStep('s1')">
+          <div class="step-num-badge">01</div>
+          <div class="step-name">Grid Casting (Spine Casting for Tubular Plates)</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Cast the lead-alloy spines (for tubular positive) and grids (for negative plates) that serve as the structural skeleton and current collector of each plate.</p>
+          <h3>Machines Used</h3>
+          <div class="tags">
+            <span class="tag machine">Gravity Die Casting Machine</span>
+            <span class="tag machine">Automatic Book Mold Caster</span>
+            <span class="tag machine">Spine Casting Machine</span>
+            <span class="tag machine">Lead Melting Pot (500°C range)</span>
+          </div>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Lead alloy temperature</td><td class="val">440–480°C (spines), 420–460°C (grids)</td></tr>
+            <tr><td>Mold temperature</td><td class="val">120–160°C (preheated)</td></tr>
+            <tr><td>Cooling time before ejection</td><td class="val">8–15 seconds</td></tr>
+            <tr><td>Spine weight tolerance</td><td class="val">±2% of target</td></tr>
+            <tr><td>Grid thickness</td><td class="val">1.0–3.5 mm (design dependent)</td></tr>
+          </table>
+          <h3>Common Defects & Root Causes</h3>
+          <div class="tags">
+            <span class="tag defect">Cold shuts (incomplete fill)</span>
+            <span class="tag defect">Porosity / blowholes</span>
+            <span class="tag defect">Micro-cracks in spines</span>
+            <span class="tag defect">Wrong alloy composition</span>
+          </div>
+          <div class="info-box warn">
+            <div class="info-box-label">Key Defect Alert</div>
+            <strong>Cold shuts</strong> occur when lead temperature drops too low. The mold fills partially and solidifies before completing. This creates weak zones that crack during spine insertion into tubes. Always monitor alloy pot temperature continuously.
+          </div>
+          <div class="info-box tip">
+            <div class="info-box-label">Optimization Tip</div>
+            Use automatic alloy dosing systems to maintain ±5°C temperature stability in the pot. Manually ladled systems show 3× more defect rates. Regular alloy sampling (spectrometer, every 2 hours) prevents composition drift.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card" id="s2">
+        <div class="step-header" onclick="toggleStep('s2')">
+          <div class="step-num-badge">02</div>
+          <div class="step-name">Oxide Preparation (Ball Mill / Barton Mill)</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Convert pure lead into lead oxide powder — the precursor to active material in both positive and negative plates. This is the "flour" of battery manufacturing.</p>
+          <h3>Two Main Methods</h3>
+          <div class="grid2">
+            <div>
+              <h3>Ball Mill Process</h3>
+              <ul>
+                <li>Lead cylinders tumbled in rotating drum</li>
+                <li>Friction + heat → oxidation to PbO</li>
+                <li>Free lead: 25–35%</li>
+                <li>Finer particle size, better capacity</li>
+                <li>Slower production rate</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Barton Pot Process</h3>
+              <ul>
+                <li>Molten lead droplets blown through hot air</li>
+                <li>Faster output, larger batches</li>
+                <li>Free lead: 15–25%</li>
+                <li>Slightly coarser particle</li>
+                <li>Preferred for high-volume plants</li>
+              </ul>
+            </div>
+          </div>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Free lead content</td><td class="val">25–30% (ball mill)</td></tr>
+            <tr><td>Oxidation temperature (ball mill)</td><td class="val">120–165°C inside mill</td></tr>
+            <tr><td>Apparent density</td><td class="val">1.3–1.5 g/cc</td></tr>
+            <tr><td>Particle size (D50)</td><td class="val">2–5 μm</td></tr>
+            <tr><td>Moisture</td><td class="val">&lt; 0.1%</td></tr>
+          </table>
+          <div class="info-box warn">
+            <div class="info-box-label">Safety Critical</div>
+            Lead oxide dust is highly toxic. Full PPE (P3 respirator), enclosed systems with dust extraction, and regular air monitoring are non-negotiable. Lead blood level testing for all exposed workers every 3 months.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card" id="s3">
+        <div class="step-header" onclick="toggleStep('s3')">
+          <div class="step-num-badge">03</div>
+          <div class="step-name">Paste Mixing</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Combine lead oxide, water, sulfuric acid, and additives into a homogeneous paste that will become the active material after curing and formation.</p>
+          <p><strong>Analogy:</strong> Like making dough. The ratio of water to flour (oxide) determines the final texture. Too wet → paste won't hold on plate. Too dry → cracks during curing.</p>
+          <div class="grid2">
+            <div>
+              <h3>Positive Paste Formula</h3>
+              <ul>
+                <li>Lead oxide (leady oxide): base</li>
+                <li>Red lead (Pb₃O₄): 0–25%</li>
+                <li>Short-cut fibers: 0.05–0.1%</li>
+                <li>H₂SO₄ solution: to target density</li>
+                <li>DI water: to target consistency</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Negative Paste Formula</h3>
+              <ul>
+                <li>Lead oxide: base</li>
+                <li>BaSO₄ (expander): 0.3–0.8%</li>
+                <li>Lignin/Vanisperse: 0.1–0.3%</li>
+                <li>Carbon black: 0.1–0.2%</li>
+                <li>H₂SO₄ + DI water: to target</li>
+              </ul>
+            </div>
+          </div>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET (POSITIVE)</th><th>TARGET (NEGATIVE)</th></tr>
+            <tr><td>Paste density</td><td class="val">4.0–4.5 g/cc</td><td class="val">4.1–4.6 g/cc</td></tr>
+            <tr><td>Paste temperature</td><td class="val">Max 55°C</td><td class="val">Max 50°C</td></tr>
+            <tr><td>Mixing time</td><td class="val">15–25 min</td><td class="val">20–30 min</td></tr>
+            <tr><td>H₂SO₄ concentration</td><td class="val">1.060–1.080 g/cc</td><td class="val">1.040–1.060 g/cc</td></tr>
+            <tr><td>Penetration (consistency)</td><td class="val">15–20 mm</td><td class="val">12–18 mm</td></tr>
+          </table>
+          <div class="info-box tip">
+            <div class="info-box-label">Critical Process Point</div>
+            <strong>Exothermic reaction alert:</strong> Adding acid to oxide generates heat. Add acid slowly and monitor temperature. Paste above 60°C causes premature curing inside the mixer — a ruined batch and possible fire hazard.
+          </div>
+          <div class="tags">
+            <span class="tag defect">Lumps (incomplete mixing)</span>
+            <span class="tag defect">Overheating (acid added too fast)</span>
+            <span class="tag defect">Wrong density (scale error)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card" id="s4">
+        <div class="step-header" onclick="toggleStep('s4')">
+          <div class="step-num-badge">04</div>
+          <div class="step-name">Pasting (Negative Plates)</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Force the paste into the negative plate grids. Positive tubular plates are NOT pasted here — they are filled later (see Step 6).</p>
+          <div class="tags">
+            <span class="tag machine">Automatic Pasting Machine</span>
+            <span class="tag machine">Hopper Belt Paster</span>
+            <span class="tag machine">Plate Cutter</span>
+            <span class="tag machine">Flash Dryer (60–80°C, 3–5 min)</span>
+          </div>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Paste pressure</td><td class="val">Adjusted per plate thickness</td></tr>
+            <tr><td>Plate weight tolerance</td><td class="val">±3% of target</td></tr>
+            <tr><td>Flash dry temp</td><td class="val">60–80°C surface temperature</td></tr>
+            <tr><td>Flash dry time</td><td class="val">3–5 minutes (surface set only)</td></tr>
+          </table>
+          <div class="info-box note">
+            <div class="info-box-label">Note</div>
+            Flash drying is NOT full curing. It just firms up the surface so plates can be stacked. Full curing happens in the curing chamber in the next step.
+          </div>
+          <div class="info-box tip">
+            <div class="info-box-label">Quality Checkpoint</div>
+            Weigh every 10th plate. Plot a control chart. Plate weight consistency is the strongest predictor of final battery capacity consistency. ±5% tolerance in weight = ±3% variation in capacity.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-card" id="s5">
+        <div class="step-header" onclick="toggleStep('s5')">
+          <div class="step-num-badge">05</div>
+          <div class="step-name">Curing & Drying</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Convert the raw paste into a hard, mechanically strong plate that can withstand assembly and formation. This step determines plate strength, cycle life, and capacity. It is one of the most critical and most often incorrectly executed steps in plants.</p>
+          <p><strong>What happens chemically:</strong> Free lead in the paste oxidizes. Tribasic lead sulfate (3BS) and tetrabasic lead sulfate (4BS) crystals grow and interlock — creating the plate's mechanical backbone. 4BS is preferred for long life but requires higher curing temperature.</p>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>3BS CURE (STANDARD)</th><th>4BS CURE (LONG-LIFE)</th></tr>
+            <tr><td>Temperature</td><td class="val">35–45°C</td><td class="val">70–80°C</td></tr>
+            <tr><td>Relative Humidity (Phase 1)</td><td class="val">95–98% RH</td><td class="val">95–98% RH</td></tr>
+            <tr><td>High-humidity duration</td><td class="val">8–16 hours</td><td class="val">16–24 hours</td></tr>
+            <tr><td>Drying phase temp</td><td class="val">55–65°C, 40–60% RH</td><td class="val">65–75°C, falling RH</td></tr>
+            <tr><td>Total cycle time</td><td class="val">40–60 hours</td><td class="val">60–80 hours</td></tr>
+            <tr><td>Residual free lead target</td><td class="val">&lt; 2%</td><td class="val">&lt; 1%</td></tr>
+          </table>
+          <div class="info-box warn">
+            <div class="info-box-label">Most Common Factory Mistake</div>
+            Skipping or shortening the high-humidity phase. Plant managers rush here to meet delivery schedules. The result: plates with insufficient crystal interlocking → paste softening within 50 cycles → premature failure. <strong>Curing cannot be rushed.</strong>
+          </div>
+          <div class="info-box tip">
+            <div class="info-box-label">Optimization</div>
+            Install dedicated curing chambers with precise temperature and humidity control (PLC-based). Manual chambers with poor humidity uniformity (hotspots/cold spots) create 15–25% plate-to-plate variation.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-card" id="s6">
+        <div class="step-header" onclick="toggleStep('s6')">
+          <div class="step-num-badge">06</div>
+          <div class="step-name">Tube Filling (Tubular Positive Plates)</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Fill the gauntlet tubes (already mounted on spines) with lead oxide powder to create the positive tubular plate. This is unique to tubular battery manufacturing.</p>
+          <div class="tags">
+            <span class="tag machine">Pneumatic Tube Filling Machine</span>
+            <span class="tag machine">Vibrating Hopper / Spine Loader</span>
+            <span class="tag machine">Automatic Top-plug Inserter</span>
+          </div>
+          <h3>Process Sequence</h3>
+          <ol>
+            <li>Spine is loaded vertically into the tube-filling jig</li>
+            <li>Polyester gauntlet tubes are sleeved over each spine</li>
+            <li>Bottom plug inserted to seal tube bottom</li>
+            <li>Pneumatic vibration used while powder is poured/blown in from top</li>
+            <li>Filling continues until target density achieved (probe measurement)</li>
+            <li>Top plug inserted and plate transferred to curing</li>
+          </ol>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Fill density (apparent)</td><td class="val">2.5–3.0 g/cc</td></tr>
+            <tr><td>Fill weight per tube</td><td class="val">Per design specification ±2%</td></tr>
+            <tr><td>Vibration frequency</td><td class="val">50–100 Hz</td></tr>
+            <tr><td>Oxide moisture before filling</td><td class="val">&lt; 0.05%</td></tr>
+          </table>
+          <div class="info-box warn">
+            <div class="info-box-label">Critical Defect: Voids in Tubes</div>
+            Under-filled tubes (voids) = localized capacity loss per tube. Since a positive plate has 10–20 tubes, even 2 voided tubes reduce plate capacity by 10–20%. Implement 100% weight checking after filling.
+          </div>
+          <div class="info-box tip">
+            <div class="info-box-label">Kulayan Machine Insight</div>
+            Pneumatic tube filling machines with auto-feedback (weighing during fill) dramatically reduce void defects vs. manual vibration filling. This is a high-ROI automation investment for tubular plate production.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-card" id="s7">
+        <div class="step-header" onclick="toggleStep('s7')">
+          <div class="step-num-badge">07</div>
+          <div class="step-name">Plate Formation (Electrochemical Activation)</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Convert the lead sulfate crystals in cured plates into the true active materials — PbO₂ on positive plates and sponge Pb on negative plates — using electrical current. This is the "birth" of the battery's electrochemical identity.</p>
+          <p><strong>Two formation methods:</strong></p>
+          <div class="grid2">
+            <div>
+              <h3>Tank Formation (Pre-formation)</h3>
+              <ul>
+                <li>Plates formed in acid tanks BEFORE assembly</li>
+                <li>Better process control, uniform formation</li>
+                <li>More equipment required (tanks, racks)</li>
+                <li>Plates washed, dried after formation</li>
+                <li>Preferred for high-quality tubular batteries</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Container Formation (Post-assembly)</h3>
+              <ul>
+                <li>Battery assembled first, then formed</li>
+                <li>Lower equipment cost</li>
+                <li>Less control — heat buildup harder to manage</li>
+                <li>Common in smaller plants</li>
+                <li>Risk: uneven formation cell-to-cell</li>
+              </ul>
+            </div>
+          </div>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TYPICAL VALUE</th></tr>
+            <tr><td>Formation acid density</td><td class="val">1.050–1.070 g/cc (tank) / 1.100–1.150 (container)</td></tr>
+            <tr><td>Charge regime</td><td class="val">Multi-step constant current</td></tr>
+            <tr><td>Formation charge (Ah in)</td><td class="val">300–400% of rated capacity</td></tr>
+            <tr><td>Temperature limit</td><td class="val">&lt; 50°C (tank) to prevent plate damage</td></tr>
+            <tr><td>Total formation time</td><td class="val">24–72 hours (design dependent)</td></tr>
+            <tr><td>End voltage (2V cell)</td><td class="val">&gt; 2.60V per cell</td></tr>
+          </table>
+          <div class="info-box tip">
+            <div class="info-box-label">Optimization</div>
+            Use a stepped-current profile: start low (C/20), increase gradually, hold at C/10 for bulk formation, then reduce for finishing. This prevents localized overheating and produces more uniform PbO₂ crystal structure.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div class="step-card" id="s8">
+        <div class="step-header" onclick="toggleStep('s8')">
+          <div class="step-num-badge">08</div>
+          <div class="step-name">Assembly — Grouping, Welding & Container Sealing</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Stack positive and negative plates with separators, weld plate groups together, insert into container, and seal the battery case.</p>
+          <ol>
+            <li><strong>Plate sorting:</strong> Match plates by weight within ±1% for each cell group</li>
+            <li><strong>Grouping:</strong> Stack positive/negative plates alternating with separators between each pair</li>
+            <li><strong>Lug casting / COS:</strong> Cast-on-strap (COS) machine or hand-burning welds plate lugs to strap (busbar)</li>
+            <li><strong>Element insertion:</strong> Plate group slid into PP container cell compartment</li>
+            <li><strong>Intercell welding:</strong> Connect cells in series through partition walls</li>
+            <li><strong>Lid heat sealing / gluing:</strong> PP lid bonded to container — must be gas-tight</li>
+            <li><strong>Terminal finishing:</strong> Terminal post welded and sealed</li>
+          </ol>
+          <div class="tags">
+            <span class="tag machine">Cast-on-Strap (COS) Machine</span>
+            <span class="tag machine">Plate Stacking Machine</span>
+            <span class="tag machine">Intercell Welding Machine</span>
+            <span class="tag machine">Heat Sealing / Gluing Machine</span>
+          </div>
+          <div class="info-box warn">
+            <div class="info-box-label">Most Common Assembly Defect</div>
+            <strong>Internal short circuits</strong> — caused by bent plate lugs touching opposite polarity, or separator mis-alignment. All assembled batteries must pass a short-circuit test (high-frequency resistance test) BEFORE acid filling.
+          </div>
+          <div class="info-box tip">
+            <div class="info-box-label">Quality Step</div>
+            Use a light table or X-ray inspection to verify separator coverage. Even one uncovered edge can cause an early failure that reaches your customer.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9 -->
+      <div class="step-card" id="s9">
+        <div class="step-header" onclick="toggleStep('s9')">
+          <div class="step-num-badge">09</div>
+          <div class="step-name">Electrolyte Filling</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Fill the assembled battery with sulfuric acid electrolyte at the correct density. The acid fills the pores in the plates and initiates the electrochemical system.</p>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Initial fill density</td><td class="val">1.050–1.100 g/cc (for container formation)</td></tr>
+            <tr><td>Final electrolyte density (charged)</td><td class="val">1.265–1.285 g/cc @ 27°C</td></tr>
+            <tr><td>Acid temperature during fill</td><td class="val">&lt; 35°C (pre-cooled)</td></tr>
+            <tr><td>Fill volume tolerance</td><td class="val">±2% of design volume</td></tr>
+            <tr><td>Soak time before charging</td><td class="val">1–4 hours (acid absorption)</td></tr>
+          </table>
+          <div class="info-box warn">
+            <div class="info-box-label">Critical Safety Protocol</div>
+            Always add acid to water — NEVER water to acid. Use an automatic acid mixing and dispensing system. Acid splashes cause severe chemical burns. All personnel must wear face shield + acid suit during filling.
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div class="step-card" id="s10">
+        <div class="step-header" onclick="toggleStep('s10')">
+          <div class="step-num-badge">10</div>
+          <div class="step-name">Charging — Formation / Boost Charge</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> For container-formed batteries, this is the primary formation charge. For pre-formed batteries, this is a boost/top-up charge to bring the battery to full capacity and electrolyte density before shipment.</p>
+          <table class="param-table">
+            <tr><th>PARAMETER</th><th>TARGET</th></tr>
+            <tr><td>Initial charge current</td><td class="val">C/10 to C/5 rate</td></tr>
+            <tr><td>Charge temperature limit</td><td class="val">&lt; 55°C (cell temperature)</td></tr>
+            <tr><td>End of charge voltage</td><td class="val">2.65–2.75V/cell</td></tr>
+            <tr><td>End of charge specific gravity</td><td class="val">1.265–1.285 g/cc (stable for 1 hr)</td></tr>
+            <tr><td>Total charge time</td><td class="val">16–24 hours (typical)</td></tr>
+          </table>
+          <div class="tags">
+            <span class="tag machine">Formation Charger (CC/CV)</span>
+            <span class="tag machine">Temperature Monitoring System</span>
+            <span class="tag machine">Electrolyte Density Meter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 11 -->
+      <div class="step-card" id="s11">
+        <div class="step-header" onclick="toggleStep('s11')">
+          <div class="step-num-badge">11</div>
+          <div class="step-name">Testing & Quality Control</div>
+          <div class="step-arrow">▼</div>
+        </div>
+        <div class="step-body">
+          <p><strong>Purpose:</strong> Verify every battery meets performance and safety specifications before shipment.</p>
+          <table class="param-table">
+            <tr><th>TEST</th><th>METHOD</th><th>PASS CRITERION</th></tr>
+            <tr><td>Open Circuit Voltage</td><td>Digital voltmeter</td><td class="val">&gt; 2.10V/cell (12V = 12.63V min)</td></tr>
+            <tr><td>Electrolyte Density</td><td>Hydrometer/refractometer</td><td class="val">1.265–1.285 g/cc</td></tr>
+            <tr><td>Internal Resistance</td><td>AC impedance tester</td><td class="val">Per spec (type-dependent)</td></tr>
+            <tr><td>Capacity Test</td><td>Discharge at C10 rate to 1.75V/cell</td><td class="val">&gt; 100% rated capacity</td></tr>
+            <tr><td>Short Circuit Check</td><td>High-freq resistance or load test</td><td class="val">No short detected</td></tr>
+            <tr><td>Leak Test</td><td>Air pressure + soap / immersion</td><td class="val">Zero leakage</td></tr>
+          </table>
+          <div class="info-box tip">
+            <div class="info-box-label">Sampling Strategy</div>
+            100% OCV + density check on every battery. Capacity discharge test on 1–2% sample per batch. Full capacity test on all batteries = too slow for production; use impedance testing as a proxy on 100%, with capacity verification on sample.
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(1)">← RAW MATERIALS</button>
+        <button class="nav-btn" onclick="showPhase(3)">NEXT: MACHINERY →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 4: MACHINERY & PLANT -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-3">
+      <div class="phase-header">
+        <div class="phase-num">04</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE FOUR // PLANT ENGINEERING</div>
+          <div class="phase-title">Machinery & Plant Setup</div>
+          <div class="phase-subtitle">How to design and equip a production-ready tubular battery plant</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Complete Machine List by Zone</div>
+        <table class="param-table">
+          <tr><th>ZONE</th><th>MACHINES REQUIRED</th><th>PRIORITY</th></tr>
+          <tr><td>Lead Handling</td><td>Lead melting furnace, alloy dosing system, spectrometer</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Oxide Production</td><td>Ball mill or Barton pot, dust cyclone/filter, silo storage</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Grid/Spine Casting</td><td>Gravity die casters (automatic), trim press, conveyor</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Paste Mixing</td><td>Sigma/planetary mixer (100–500 kg batch), weighing system</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Pasting (negative)</td><td>Automatic pasting machine, flash dryer, plate cutter</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Tube Filling (positive)</td><td>Pneumatic tube filling machine, vibration table, plug press</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Curing</td><td>Curing chambers (temp+RH controlled), drying oven</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Formation (tank)</td><td>Formation tanks, DC rectifiers (chargers), cooling system</td><td class="val" style="color:var(--accent)">HIGH</td></tr>
+          <tr><td>Assembly</td><td>COS machine, plate stacker, intercell welder, heat sealer</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Acid & Filling</td><td>Acid mixing tank, automated acid filling machine, DI water system</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Charging</td><td>Multi-channel charger-rectifier units, temperature sensors</td><td class="val" style="color:var(--red)">CRITICAL</td></tr>
+          <tr><td>Testing & QC</td><td>Discharge test system, impedance tester, hydrometer, voltmeters</td><td class="val" style="color:var(--accent)">HIGH</td></tr>
+          <tr><td>Safety / Environmental</td><td>Lead dust extraction, acid neutralization pit, PPE station, ventilation</td><td class="val" style="color:var(--red)">MANDATORY</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recommended Plant Layout Flow</div>
+        <div class="diagram">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:14px;">PLANT ZONE LAYOUT — LEFT TO RIGHT FLOW</div>
+          <div class="flow-row">
+            <div class="flow-box">RECEIVING<br><span style="font-size:10px;color:var(--text3)">Raw Materials</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box highlight">OXIDE ZONE<br><span style="font-size:10px">Ball Mill</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box highlight">CAST ZONE<br><span style="font-size:10px">Spine/Grid</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box highlight">PASTE ZONE<br><span style="font-size:10px">Mixing</span></div>
+          </div>
+          <div class="flow-row" style="margin-top:8px;">
+            <div class="flow-box">TESTING<br><span style="font-size:10px;color:var(--text3)">QC/Dispatch</span></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-box">CHARGE ROOM<br><span style="font-size:10px;color:var(--text3)">Formation</span></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-box">FILL & SEAL<br><span style="font-size:10px;color:var(--text3)">Acid/Lid</span></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-box">ASSEMBLY<br><span style="font-size:10px;color:var(--text3)">COS/Group</span></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-box">CURING<br><span style="font-size:10px;color:var(--text3)">Chambers</span></div>
+            <div class="flow-arrow">←</div>
+            <div class="flow-box">PASTING<br><span style="font-size:10px;color:var(--text3)">+Tube Fill</span></div>
+          </div>
+        </div>
+        <div class="info-box note">
+          <div class="info-box-label">Layout Principle</div>
+          Separate "dry" zones (oxide, paste) from "wet" zones (acid, filling, charging) to prevent moisture contamination of oxides and reduce corrosion of electrical equipment. Place the charge room with strong ventilation — hydrogen gas venting is critical.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Automation Opportunities & ROI</div>
+        <table class="param-table">
+          <tr><th>PROCESS</th><th>AUTOMATION LEVEL</th><th>BENEFIT</th></tr>
+          <tr><td>Grid/Spine casting</td><td class="val">High — fully automatic</td><td>±0.5% weight consistency vs ±3% manual</td></tr>
+          <tr><td>Paste mixing</td><td class="val">Medium — auto-weighing, timer</td><td>Batch-to-batch consistency, labor savings</td></tr>
+          <tr><td>Tube filling</td><td class="val">High — pneumatic + weighing feedback</td><td>Eliminate void defects, 3× throughput</td></tr>
+          <tr><td>Curing chambers</td><td class="val">High — PLC temp/RH control</td><td>Eliminate curing failures, log data</td></tr>
+          <tr><td>COS (strap welding)</td><td class="val">High — fully automatic</td><td>Consistent weld, reduced lead fumes</td></tr>
+          <tr><td>Acid filling</td><td class="val">High — volumetric dispensing</td><td>±1% fill accuracy, safety</td></tr>
+          <tr><td>Charging</td><td class="val">High — multi-step programmed</td><td>Optimized formation, data logging</td></tr>
+        </table>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(2)">← MANUFACTURING</button>
+        <button class="nav-btn" onclick="showPhase(4)">NEXT: QUALITY →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 5: QUALITY CONTROL -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-4">
+      <div class="phase-header">
+        <div class="phase-num">05</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE FIVE // FAILURE ANALYSIS</div>
+          <div class="phase-title">Quality Control & Failure Modes</div>
+          <div class="phase-subtitle">Understand failure before it reaches your customer</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Quality Checkpoints (In-Process)</div>
+        <table class="param-table">
+          <tr><th>CHECKPOINT</th><th>WHAT TO MEASURE</th><th>TOOL</th></tr>
+          <tr><td>Incoming oxide</td><td>Free lead %, apparent density, moisture</td><td>Lab analysis, AD tester</td></tr>
+          <tr><td>Paste batch</td><td>Density, temperature, penetration (consistency)</td><td>Densitometer, penetrometer</td></tr>
+          <tr><td>Pasted plates</td><td>Weight per plate ±3%</td><td>Weighing scale + SPC chart</td></tr>
+          <tr><td>Cured plates</td><td>Free lead &lt; 2%, plate hardness (scratch test)</td><td>Lab, visual</td></tr>
+          <tr><td>Tube-filled plates</td><td>Weight per plate (100% check)</td><td>In-line weigher</td></tr>
+          <tr><td>Post-formation plates</td><td>Color (chocolate brown PbO₂ on positive), voltage</td><td>Visual + voltmeter</td></tr>
+          <tr><td>Assembled (pre-fill)</td><td>Internal resistance / short circuit test</td><td>Impedance meter</td></tr>
+          <tr><td>Filled battery</td><td>Acid density, acid level, leak test</td><td>Hydrometer, leak test rig</td></tr>
+          <tr><td>Final charged</td><td>OCV, density, capacity (sample)</td><td>Tester, hydrometer</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Top Failure Modes & Root Causes</div>
+        <div class="step-card" id="f1">
+          <div class="step-header" onclick="toggleStep('f1')" style="background:rgba(224,82,82,0.05)">
+            <div class="step-num-badge" style="background:var(--red)">F1</div>
+            <div class="step-name">Low Capacity / Rapid Capacity Loss</div>
+            <div class="step-arrow">▼</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li><strong>Under-cured plates</strong> → active material too soft → loss within 20–50 cycles</li>
+              <li><strong>Insufficient formation</strong> → not all PbSO₄ converted → lower initial and future capacity</li>
+              <li><strong>Wrong paste density</strong> → too light/dense = wrong porosity = reduced acid access</li>
+              <li><strong>Low oxide quality</strong> → wrong PbO content → poor reactivity</li>
+              <li><strong>Acid stratification</strong> → dense acid sinks, light acid at top → uneven plate utilization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-card" id="f2">
+          <div class="step-header" onclick="toggleStep('f2')" style="background:rgba(224,82,82,0.05)">
+            <div class="step-num-badge" style="background:var(--red)">F2</div>
+            <div class="step-name">Short Circuit (Internal)</div>
+            <div class="step-arrow">▼</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li><strong>Separator damage</strong> during assembly — misaligned or torn</li>
+              <li><strong>Dendrite growth</strong> — metallic lead grows through separator during deep discharge/overcharge</li>
+              <li><strong>Active material shedding</strong> — loose material bridges gap between plates</li>
+              <li><strong>Bent plate lugs</strong> touching opposite polarity strap</li>
+              <li><strong>Metal contamination</strong> in paste or acid → moss growth</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-card" id="f3">
+          <div class="step-header" onclick="toggleStep('f3')" style="background:rgba(224,82,82,0.05)">
+            <div class="step-num-badge" style="background:var(--red)">F3</div>
+            <div class="step-name">Plate Sulfation (Irreversible)</div>
+            <div class="step-arrow">▼</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li><strong>Battery left discharged</strong> for weeks — PbSO₄ recrystallizes into large, non-reactive crystals</li>
+              <li><strong>Chronic undercharge in service</strong> → progressive sulfation</li>
+              <li><strong>Improper formation</strong> → incomplete initial conversion → unreacted PbSO₄ hardens</li>
+              <li>Signs: very high internal resistance, low capacity, high voltage on charge but low on discharge</li>
+              <li><strong>Prevention:</strong> proper formation, correct charging protocol documentation for end-users</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-card" id="f4">
+          <div class="step-header" onclick="toggleStep('f4')" style="background:rgba(224,82,82,0.05)">
+            <div class="step-num-badge" style="background:var(--red)">F4</div>
+            <div class="step-name">Positive Plate Grid/Spine Corrosion</div>
+            <div class="step-arrow">▼</div>
+          </div>
+          <div class="step-body">
+            <ul>
+              <li><strong>Wrong alloy composition</strong> → spines corrode too fast in acid</li>
+              <li><strong>Overcharging</strong> in service → accelerated positive grid corrosion</li>
+              <li><strong>High temperature operation</strong> → every 10°C rise doubles corrosion rate</li>
+              <li><strong>Impure acid</strong> (Cl⁻, Fe) → pitting corrosion</li>
+              <li>Signs: spine cross-section reduces, contact resistance rises, capacity falls</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(3)">← MACHINERY</button>
+        <button class="nav-btn" onclick="showPhase(5)">NEXT: COST →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 6: COST & EFFICIENCY -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-5">
+      <div class="phase-header">
+        <div class="phase-num">06</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE SIX // OPERATIONAL EXCELLENCE</div>
+          <div class="phase-title">Cost & Efficiency Optimization</div>
+          <div class="phase-subtitle">Where margins are lost — and how to recover them</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Where Losses Happen (Pareto View)</div>
+        <table class="param-table">
+          <tr><th>LOSS CATEGORY</th><th>TYPICAL % OF COST</th><th>LEVER</th></tr>
+          <tr><td>Lead & oxide waste (dross, spills, overweight plates)</td><td class="val">3–8%</td><td>Auto-weighing, dross recycling, alloy monitoring</td></tr>
+          <tr><td>Energy — formation & charging</td><td class="val">5–10%</td><td>Optimized charge profiles, recover energy from discharge</td></tr>
+          <tr><td>Rework / scrap batteries</td><td class="val">2–6%</td><td>Better process control, SPC on plate weight</td></tr>
+          <tr><td>Curing chamber idle time</td><td class="val">Capacity loss 20–30%</td><td>Schedule curing continuously, staggered batches</td></tr>
+          <tr><td>Warranty returns</td><td class="val">1–4% revenue</td><td>Better formation, QC, and end-user charging guidance</td></tr>
+          <tr><td>Labor inefficiency</td><td class="val">5–15%</td><td>Automation, cross-training, line balancing</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Top 10 Practical Improvements</div>
+        <ol>
+          <li style="margin-bottom:10px;"><strong>Install SPC (Statistical Process Control) on plate weight</strong> — real-time charts catch drift before full batch is ruined. Savings: 2–4% scrap reduction.</li>
+          <li style="margin-bottom:10px;"><strong>Upgrade to automatic alloy dosing</strong> in casting — eliminates wrong alloy batches. One bad alloy batch can ruin a week's worth of spines.</li>
+          <li style="margin-bottom:10px;"><strong>PLC-controlled curing chambers</strong> — log every cure cycle. Trace any field failure back to a specific cure batch.</li>
+          <li style="margin-bottom:10px;"><strong>Implement formation profiling software</strong> — optimize the kWh per battery during formation. Can reduce formation energy by 10–20%.</li>
+          <li style="margin-bottom:10px;"><strong>In-house DI water production</strong> — buying DI water is 5–10× more expensive than producing it on-site with an RO + deionizer system.</li>
+          <li style="margin-bottom:10px;"><strong>Dross (lead scrap) collection & re-smelting protocol</strong> — all casting dross, oxide spills, and trimmed lead must be collected, weighed, and re-smelted. Untracked lead loss = direct margin loss.</li>
+          <li style="margin-bottom:10px;"><strong>Acid neutralization & recycling</strong> — formation waste acid (dilute H₂SO₄) can be reconcentrated or sold rather than disposed as hazardous waste.</li>
+          <li style="margin-bottom:10px;"><strong>Match plates by weight before assembly</strong> — cells with plates matched within ±1% show 5–8% better capacity uniformity in the pack.</li>
+          <li style="margin-bottom:10px;"><strong>Implement batch traceability</strong> — each battery should carry codes linking it to its oxide batch, paste batch, curing cycle, and formation profile. Essential for warranty analysis.</li>
+          <li style="margin-bottom:10px;"><strong>Energy audit of charge room</strong> — formation rectifiers are often running at low efficiency. Modern IGBT-based chargers recover 3–5% efficiency vs older thyristor units.</li>
+        </ol>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(4)">← QUALITY</button>
+        <button class="nav-btn" onclick="showPhase(6)">NEXT: LI-ION TRANSITION →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 7: LITHIUM-ION TRANSITION -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-6">
+      <div class="phase-header">
+        <div class="phase-num">07</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE SEVEN // TECHNOLOGY TRANSITION</div>
+          <div class="phase-title">Transition to Lithium-Ion</div>
+          <div class="phase-subtitle">Your lead-acid expertise is more transferable than you think</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lead-Acid vs Lithium-Ion — Key Comparisons</div>
+        <table class="compare-table">
+          <tr>
+            <th>PARAMETER</th>
+            <th>LEAD-ACID TUBULAR</th>
+            <th>LITHIUM-ION (LFP/NMC)</th>
+          </tr>
+          <tr>
+            <td>Positive active material</td>
+            <td>Lead dioxide (PbO₂)</td>
+            <td>LFP, NMC, NCA, LCO cathode</td>
+          </tr>
+          <tr>
+            <td>Negative active material</td>
+            <td>Sponge lead (Pb)</td>
+            <td>Graphite (or lithium titanate)</td>
+          </tr>
+          <tr>
+            <td>Electrolyte</td>
+            <td>Dilute H₂SO₄</td>
+            <td>Liquid lithium salt (LiPF₆) in organic solvent — or solid (SSLB)</td>
+          </tr>
+          <tr>
+            <td>Cell voltage</td>
+            <td>~2.0V nominal</td>
+            <td>3.2–3.7V nominal (3–4× higher)</td>
+          </tr>
+          <tr>
+            <td>Energy density</td>
+            <td>30–50 Wh/kg</td>
+            <td>120–280 Wh/kg</td>
+          </tr>
+          <tr>
+            <td>Cycle life</td>
+            <td>500–1500 cycles</td>
+            <td>2000–6000+ cycles (LFP)</td>
+          </tr>
+          <tr>
+            <td>Separator</td>
+            <td>PE microporous, wet</td>
+            <td>Dry PE/PP (Celgard type), thinner (12–25 μm)</td>
+          </tr>
+          <tr>
+            <td>Formation</td>
+            <td>DC formation in acid tank</td>
+            <td>Graded CC-CV cycles, SEI layer formation, much more sensitive</td>
+          </tr>
+          <tr>
+            <td>Safety risk</td>
+            <td>H₂SO₄ spill, H₂ gas</td>
+            <td>Thermal runaway — fire, explosion (much higher energy risk)</td>
+          </tr>
+          <tr>
+            <td>BMS requirement</td>
+            <td>None (simple charge control)</td>
+            <td>Mandatory — cell balancing, temperature protection, overcurrent</td>
+          </tr>
+          <tr>
+            <td>Manufacturing cleanliness</td>
+            <td>Dusty, wet, acid environment</td>
+            <td>Dry room required (&lt;1% RH for cell assembly), ISO cleanroom</td>
+          </tr>
+          <tr>
+            <td>Capital cost (factory)</td>
+            <td>Lower ($2–10M for medium plant)</td>
+            <td>Very high ($50M–$1B+ for cell mfg)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What Knowledge Transfers from Lead-Acid to Li-Ion</div>
+        <div class="grid2">
+          <div class="info-box tip" style="margin:0">
+            <div class="info-box-label">Directly Transferable</div>
+            <ul>
+              <li>Electrochemistry fundamentals (charge/discharge, capacity, internal resistance)</li>
+              <li>Formation/charging protocol design logic</li>
+              <li>Quality control mindset and SPC</li>
+              <li>Plate/electrode weight control discipline</li>
+              <li>Battery testing (OCV, impedance, capacity, cycle)</li>
+              <li>Traceability and batch management</li>
+              <li>Thermal management awareness</li>
+              <li>BMS understanding (for pack assembly)</li>
+            </ul>
+          </div>
+          <div class="info-box warn" style="margin:0">
+            <div class="info-box-label">New Skills Required</div>
+            <ul>
+              <li>Dry room / humidity control engineering</li>
+              <li>Lithium-specific safety protocols (thermal runaway, off-gas)</li>
+              <li>BMS programming and cell balancing</li>
+              <li>Cell matching and sorting technology</li>
+              <li>Lithium electrolyte handling (flammable, moisture-sensitive)</li>
+              <li>Welding: ultrasonic and laser tab welding</li>
+              <li>Pouch/prismatic/cylindrical cell handling</li>
+              <li>Regulatory: IEC 62133, UN38.3 testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kulayan's Smart Entry Strategy — Li-Ion Pack Assembly</div>
+        <div class="info-box note">
+          <div class="info-box-label">Strategic Insight</div>
+          <strong>Do NOT start with cell manufacturing.</strong> That requires $50M+ capital and cleanroom infrastructure. Instead, enter as a <strong>battery pack assembler</strong> — buy cells from Tier 1 manufacturers (CATL, BYD, EVE, CALB) and assemble them into packs for local markets (solar storage, EV conversions, telecom). This is exactly the entry point that scales well from your machinery business.
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot done">✓</div>
+          <div class="roadmap-content">
+            <div class="roadmap-title">Stage 0 (NOW): Master Lead-Acid Production</div>
+            <div class="roadmap-desc">Deepen process control, reduce defects, build SPC culture. Use your machinery business to understand both customer and manufacturer perspectives.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">1</div>
+          <div class="roadmap-content">
+            <div class="roadmap-title">Stage 1 (6–12 months): Li-Ion Education & Lab</div>
+            <div class="roadmap-desc">Build a small lab. Buy 10–20 LFP prismatic cells. Learn cell characterization: capacity, internal resistance, DCIR, charge profiles. Send team members for BMS training.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">2</div>
+          <div class="roadmap-content">
+            <div class="roadmap-title">Stage 2 (12–18 months): Prototype Pack Assembly</div>
+            <div class="roadmap-desc">Assemble your first 10–20 battery packs (e.g., 48V 100Ah solar storage). Validate BMS integration. Get UN38.3 transport certification for cells. Learn the thermal management and bus bar design.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot upcoming">3</div>
+          <div class="roadmap-content">
+            <div class="roadmap-title">Stage 3 (18–30 months): Commercial Pack Production</div>
+            <div class="roadmap-desc">Set up a semi-automated pack assembly line. Target local solar, EV rickshaw, and telecom tower markets. Design custom packs for specific use cases. Machinery business advantage: build your own jigs and fixtures.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot upcoming">4</div>
+          <div class="roadmap-content">
+            <div class="roadmap-title">Stage 4 (30–48 months): Module & Pack Design IP</div>
+            <div class="roadmap-desc">Develop proprietary pack designs. Invest in automated cell sorting, tab welding (laser), and testing lines. Export to South Asia, Middle East markets where lead-acid to Li-Ion transition is rapid.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(5)">← COST & EFFICIENCY</button>
+        <button class="nav-btn" onclick="showPhase(7)">NEXT: REAL-WORLD →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- PHASE 8: REAL-WORLD INSIGHTS -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="phase" id="phase-7">
+      <div class="phase-header">
+        <div class="phase-num">08</div>
+        <div class="phase-meta">
+          <div class="phase-tag">PHASE EIGHT // FIELD WISDOM</div>
+          <div class="phase-title">Real-World Industry Insights</div>
+          <div class="phase-subtitle">What 20+ years of plant experience teaches you the hard way</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Industry Best Practices</div>
+        <ol>
+          <li style="margin-bottom:10px;"><strong>Start with process discipline, not automation.</strong> Automated processes run bad recipes faster. First nail your manual process parameters, then automate. Plants that automate bad processes just make defects faster.</li>
+          <li style="margin-bottom:10px;"><strong>The curing room is your secret weapon.</strong> More battery companies fail because of poor curing than any other single reason. Invest in proper curing infrastructure before anything else.</li>
+          <li style="margin-bottom:10px;"><strong>Test your acid, every batch.</strong> Even battery-grade acid from the same supplier varies. A cheap refractometer used every day is worth more than an expensive quality system used quarterly.</li>
+          <li style="margin-bottom:10px;"><strong>Lead alloy drift is silent and deadly.</strong> Gradually changing alloy composition (as recycled lead is added to the pot) changes spine corrosion resistance, casting quality, and paste adhesion. Spectrometer analysis every 4 hours in casting is not optional.</li>
+          <li style="margin-bottom:10px;"><strong>Formation data is gold.</strong> Log voltage, current, temperature, and time for every formation charge. Pattern analysis across hundreds of batteries reveals process problems before they become field failures.</li>
+          <li style="margin-bottom:10px;"><strong>Internal resistance testing is your best friend.</strong> Before any shipment, if you don't have time for a full capacity test, use an AC impedance tester on 100% of batteries. High internal resistance = formation problem or internal defect. Catches 85–90% of defective batteries.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mistakes Beginners Make (Avoid These)</div>
+        <div class="grid2">
+          <div class="info-box warn" style="margin:0">
+            <div class="info-box-label">❌ Process Mistakes</div>
+            <ul>
+              <li>Rushing curing — "we're behind schedule" is the #1 killer of battery life</li>
+              <li>Using tap water in any part of the process</li>
+              <li>Adding water to acid (should be reversed)</li>
+              <li>Mixing different alloy scrap without testing</li>
+              <li>Under-filling tubes and not 100% weight checking</li>
+              <li>Skimping on formation time to speed up output</li>
+              <li>Ignoring paste temperature during mixing</li>
+            </ul>
+          </div>
+          <div class="info-box warn" style="margin:0">
+            <div class="info-box-label">❌ Management Mistakes</div>
+            <ul>
+              <li>No batch traceability — impossible to analyze field failures</li>
+              <li>Single supplier for lead and oxide — one supply disruption halts production</li>
+              <li>No formal QC checkpoints — discovering problems at final test only</li>
+              <li>Ignoring environmental compliance — fines and shutdowns destroy margins</li>
+              <li>Copying competitors without understanding why they do what they do</li>
+              <li>Undervaluing formation — it's 30% of the cost but 80% of quality</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Watch Out For — Plant-Level Red Flags</div>
+        <table class="param-table">
+          <tr><th>SYMPTOM</th><th>LIKELY ROOT CAUSE</th><th>ACTION</th></tr>
+          <tr><td>Batch-to-batch capacity varies &gt; 5%</td><td>Paste mixing inconsistency or oxide quality drift</td><td>Audit mixer, test incoming oxide</td></tr>
+          <tr><td>Plates crumble during assembly</td><td>Curing too short or RH too low during cure</td><td>Review cure cycle data immediately</td></tr>
+          <tr><td>Formation voltage doesn't rise to &gt; 2.6V/cell</td><td>Short circuit in cell or severe sulfation</td><td>Check assembly, test each cell</td></tr>
+          <tr><td>High warranty returns in year 1</td><td>Insufficient formation, poor separator placement</td><td>Audit assembly + formation logs</td></tr>
+          <tr><td>Spines cracking during tube insertion</td><td>Alloy too brittle (over-calcified), cold molds</td><td>Check Ca%, warm molds to 140°C</td></tr>
+          <tr><td>Excess water loss in service</td><td>Overcharge or Sb contamination from + plate to – plate</td><td>Review charging protocol + alloy</td></tr>
+          <tr><td>Acid leaking from lid seal</td><td>Poor heat seal bond, container defect</td><td>Review sealing temp + press time</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mentor's Final Notes for Kulayan Battery</div>
+        <div class="info-box tip">
+          <div class="info-box-label">Strategic Advantage</div>
+          Your position as a <strong>battery machinery company</strong> gives you a unique edge that pure battery manufacturers don't have. You understand both the machine and the battery. This means:
+          <ul style="margin-top:8px;">
+            <li>You can modify machines to suit your specific process parameters</li>
+            <li>You can build or customize tube-filling machines, curing chambers, and test jigs in-house</li>
+            <li>You can sell turnkey battery manufacturing solutions to other plants — using your own proven process as the reference model</li>
+            <li>When you enter Li-Ion pack assembly, you can also build the jigs, fixtures, and test equipment for other assemblers</li>
+          </ul>
+        </div>
+        <div class="info-box note">
+          <div class="info-box-label">Recommended Next Steps</div>
+          <ol>
+            <li>Audit your current curing chambers — log actual temp/RH profiles vs setpoints</li>
+            <li>Implement plate weight SPC immediately — the fastest ROI action possible</li>
+            <li>Set up a basic incoming material QC lab (acid tester, oxide free-lead, water conductivity)</li>
+            <li>Buy 20 LFP cells and start characterizing them in your existing charge room</li>
+            <li>Identify your top 3 warranty failure modes and trace them to their root process step</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phase-nav">
+        <button class="nav-btn" onclick="showPhase(6)">← LI-ION TRANSITION</button>
+        <button class="nav-btn" onclick="showPhase(0)">↑ BACK TO START</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  let currentPhase = 0;
+
+  function showPhase(n) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('phase-' + n).classList.add('active');
+    document.querySelectorAll('.nav-item')[n].classList.add('active');
+    currentPhase = n;
+    document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleStep(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Open first step of phase 3 by default
+  document.addEventListener('DOMContentLoaded', () => {
+    // Nothing auto-opened — let user explore
+  });
+</script>
+</body>
+</html>
